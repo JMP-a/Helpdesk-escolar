@@ -136,20 +136,17 @@ formChamado.addEventListener("submit", async function (evento) {
         }
 
         // Salva o chamado no Supabase
-        const { data: chamadoCriado, error } =
-            await supabaseClient
-                .from("chamados")
-                .insert({
-                    solicitante: dadosChamado.solicitante,
-                    setor: dadosChamado.setor,
-                    prioridade: dadosChamado.prioridade
-                        .toLowerCase()
-                        .normalize("NFD")
-                        .replace(/[\u0300-\u036f]/g, ""),
-                    descricao: dadosChamado.descricao
-                })
-                .select()
-                .single();
+        const { error } = await supabaseClient
+            .from("chamados")
+            .insert({
+                solicitante: dadosChamado.solicitante,
+                setor: dadosChamado.setor,
+                prioridade: dadosChamado.prioridade
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, ""),
+                descricao: dadosChamado.descricao
+            });
 
         if (error) {
             throw error;
