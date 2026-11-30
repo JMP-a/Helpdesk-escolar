@@ -1,8 +1,7 @@
 const formChamado = document.getElementById("form-chamado");
 const mensagemStatus = document.getElementById("mensagem-status");
 
-// Verifica se existe um chamado sendo editado.
-// Verifica se existe um chamado sendo editado.
+// Verifica se existe um chamado sendo editado.f
 let chamadoEmEdicao = null;
 
 const idEmEdicao = sessionStorage.getItem("chamadoEmEdicao");
@@ -141,7 +140,6 @@ formChamado.addEventListener("submit", async function (evento) {
             await supabaseClient
                 .from("chamados")
                 .insert({
-                    solicitante_id: user.id,
                     solicitante: dadosChamado.solicitante,
                     setor: dadosChamado.setor,
                     prioridade: dadosChamado.prioridade
@@ -156,7 +154,6 @@ formChamado.addEventListener("submit", async function (evento) {
         if (error) {
             throw error;
         }
-
         exibirMensagem(
             "Chamado registrado com sucesso!",
             "sucesso"
