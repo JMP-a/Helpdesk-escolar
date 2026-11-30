@@ -13,7 +13,7 @@ const ARQUIVOS = [
     "./banco/config.js",
     "./banco/supabase.js",
     "./manifest.json",
-    "./icon.svg"
+    "./Imagens/icon.svg"
 ];
 
 // Instala o Service Worker e armazena os arquivos.
