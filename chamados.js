@@ -312,7 +312,7 @@ async function aoMudarStatus(evento) {
     }
 
     renderizarLista();
-} Z
+}
 
 // Encaminha o chamado selecionado para edição.
 function aoEditarChamado(id) {
