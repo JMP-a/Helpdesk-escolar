@@ -83,6 +83,10 @@ h1,
     border-bottom-color: var(--sinal);
 }
 
+.busca{
+    color: white;
+}
+
 /* Conteúdo principal */
 
 .conteudo {
