@@ -36,6 +36,7 @@ h1,
 .topo {
     background: var(--superficie);
     border-bottom: 1px solid var(--linha);
+    background-color: darkgreen;
 }
 
 .topo-conteudo {
@@ -49,9 +50,17 @@ h1,
     gap: 20px;
 }
 
+.logo{
+    width: 75px;
+    height: 75px;
+    border-radius: 100px;
+    border: solid 2px white;
+}
+
 .topo-marca {
     font-size: 20px;
     font-weight: 700;
+    color: white;
 }
 
 .topo-nav {
@@ -60,7 +69,7 @@ h1,
 }
 
 .topo-nav a {
-    color: var(--tinta-suave);
+    color: white;
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
@@ -70,7 +79,7 @@ h1,
 
 .topo-nav a:hover,
 .topo-nav a.ativo {
-    color: var(--tinta);
+    color: gainsboro;
     border-bottom-color: var(--sinal);
 }
 
@@ -368,11 +377,12 @@ main.conteudo {
     text-align: center;
     background: var(--superficie);
     border-top: 1px solid var(--linha);
+    background-color: darkgreen;
 }
 
 .rodape p {
     margin: 0;
-    color: var(--tinta-suave);
+    color: white;
     font-size: 12px;
 }
 
