@@ -30,11 +30,6 @@ async function carregarChamadoEmEdicao() {
 
     chamadoEmEdicao = chamado;
 
-    document.getElementById("solicitante").value =
-        chamado.solicitante || "Não informado";
-
-    document.getElementById("solicitante").readOnly = true;
-
     document.getElementById("setor").value =
         chamado.setor;
 
@@ -63,7 +58,6 @@ formChamado.addEventListener("submit", async function (evento) {
     evento.preventDefault();
 
     const dadosChamado = {
-        solicitante: document.getElementById("solicitante").value.trim(),
         setor: document.getElementById("setor").value.trim(),
         prioridade: document.getElementById("prioridade").value,
         descricao: document.getElementById("descricao").value.trim()
@@ -135,11 +129,22 @@ formChamado.addEventListener("submit", async function (evento) {
             throw new Error("Usuário não autenticado.");
         }
 
+        const { data: perfil, error: erroPerfil } =
+            await supabaseClient
+                .from("perfis")
+                .select("nome")
+                .eq("id", user.id)
+                .single();
+
+        if (erroPerfil || !perfil) {
+            throw new Error("Não foi possível buscar o perfil.");
+        }
+
         // Salva o chamado no Supabase
         const { error } = await supabaseClient
             .from("chamados")
             .insert({
-                solicitante: dadosChamado.solicitante,
+                solicitante: perfil.nome,
                 setor: dadosChamado.setor,
                 prioridade: dadosChamado.prioridade
                     .toLowerCase()
@@ -171,7 +176,6 @@ formChamado.addEventListener("submit", async function (evento) {
 
 function validarDadosChamado(dados) {
     return (
-        dados.solicitante !== "" &&
         dados.setor !== "" &&
         dados.prioridade !== "" &&
         dados.descricao !== ""

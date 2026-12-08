@@ -4,6 +4,36 @@ const mensagemVazia = document.getElementById("mensagem-vazia");
 const filtroStatus = document.getElementById("filtro-status");
 const ordenarChamados = document.getElementById("ordenar-chamados");
 
+let tipoUsuario = null;
+let usuarioAtual = null;
+
+async function identificarUsuario() {
+    const { data: { user }, error } =
+        await supabaseClient.auth.getUser();
+
+    if (error || !user) {
+        window.location.href = "index.html";
+        return false;
+    }
+
+    usuarioAtual = user;
+
+    const { data: perfil, error: erroPerfil } =
+        await supabaseClient
+            .from("perfis")
+            .select("tipo")
+            .eq("id", user.id)
+            .single();
+
+    if (erroPerfil || !perfil) {
+        window.location.href = "index.html";
+        return false;
+    }
+
+    tipoUsuario = perfil.tipo;
+    return true;
+}
+
 const STATUS_DISPONIVEIS = [
     "Aberto",
     "Em andamento",
@@ -14,7 +44,15 @@ const STATUS_DISPONIVEIS = [
 let chamadosBanco = [];
 
 // Carrega os chamados ao abrir a página
-carregarChamados();
+iniciarPagina();
+
+async function iniciarPagina() {
+    const autenticado = await identificarUsuario();
+
+    if (autenticado) {
+        await carregarChamados();
+    }
+}
 
 campoBusca.addEventListener("input", renderizarLista);
 filtroStatus.addEventListener("change", renderizarLista);
@@ -150,7 +188,7 @@ function criarElemento(tag, classe, texto) {
 function criarCartaoChamado(chamado) {
     const cartao = criarElemento("article", "cartao-chamado");
 
-    // Cabeçalho.
+    // Cabeçalho
     const topo = criarElemento("div", "cartao-chamado-topo");
 
     const numero = criarElemento(
@@ -167,7 +205,7 @@ function criarCartaoChamado(chamado) {
 
     topo.append(numero, prioridade);
 
-    // Informações.
+    // Informações
     const solicitante = criarElemento(
         "p",
         "info-solicitante",
@@ -192,43 +230,48 @@ function criarCartaoChamado(chamado) {
         `Criado em: ${formatarData(chamado.dataCriacao)}`
     );
 
-    // Rodapé e alteração de status.
+    // Rodapé
     const rodape = criarElemento("div", "rodape-chamado");
 
-    const label = criarElemento(
-        "label",
-        "rotulo-status",
-        "Status:"
-    );
+    // Somente o diretor pode alterar o status
+    if (tipoUsuario === "diretor") {
+        const label = criarElemento(
+            "label",
+            "rotulo-status",
+            "Status:"
+        );
 
-    const seletorStatus = document.createElement("select");
-    seletorStatus.className = "select-status";
-    seletorStatus.dataset.id = chamado.id;
+        const seletorStatus = document.createElement("select");
+        seletorStatus.className = "select-status";
+        seletorStatus.dataset.id = chamado.id;
 
-    seletorStatus.setAttribute(
-        "aria-label",
-        `Status do chamado ${chamado.id}`
-    );
+        seletorStatus.setAttribute(
+            "aria-label",
+            `Status do chamado ${chamado.id}`
+        );
 
-    STATUS_DISPONIVEIS.forEach(status => {
-        const opcao = document.createElement("option");
+        STATUS_DISPONIVEIS.forEach(status => {
+            const opcao = document.createElement("option");
 
-        opcao.value = status;
-        opcao.textContent = status;
+            opcao.value = status;
+            opcao.textContent = status;
 
-        if (status === chamado.status) {
-            opcao.selected = true;
-        }
+            if (status === chamado.status) {
+                opcao.selected = true;
+            }
 
-        seletorStatus.appendChild(opcao);
-    });
+            seletorStatus.appendChild(opcao);
+        });
 
-    seletorStatus.addEventListener("change", aoMudarStatus);
+        seletorStatus.addEventListener("change", aoMudarStatus);
 
-    label.htmlFor = `status-${chamado.id}`;
-    seletorStatus.id = `status-${chamado.id}`;
+        label.htmlFor = `status-${chamado.id}`;
+        seletorStatus.id = `status-${chamado.id}`;
 
-    // Botão de editar chamado.
+        rodape.append(label, seletorStatus);
+    }
+
+    // Botão de editar
     const botaoEditar = criarElemento(
         "button",
         "botao-editar",
@@ -241,7 +284,7 @@ function criarCartaoChamado(chamado) {
         aoEditarChamado(chamado.id);
     });
 
-    // Botão de excluir chamado.
+    // Botão de excluir
     const botaoExcluir = criarElemento(
         "button",
         "botao-excluir",
@@ -254,12 +297,7 @@ function criarCartaoChamado(chamado) {
         aoExcluirChamado(chamado.id);
     });
 
-    rodape.append(
-        label,
-        seletorStatus,
-        botaoEditar,
-        botaoExcluir
-    );
+    rodape.append(botaoEditar, botaoExcluir);
 
     cartao.append(
         topo,
