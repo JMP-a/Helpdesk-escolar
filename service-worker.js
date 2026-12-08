@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "helpdesk-escolar-v4";
+const CACHE_NAME = "helpdesk-escolar-v5";
 
 const ARQUIVOS = [
     "./",
@@ -7,8 +7,9 @@ const ARQUIVOS = [
     "./criar.html",
     "./chamados.html",
     "./style.css",
-    "./app.js",
-    "./chamados.js",
+    "./JS/app.js",
+    "./JS/chamados.js",
+    "./JS/entrada.js",
     "./JS/storage.js",
     "./banco/config.js",
     "./banco/supabase.js",
