@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "helpdesk-escolar-v5";
+const CACHE_NAME = "helpdesk-escolar-v6";
 
 const ARQUIVOS = [
     "./",
@@ -15,7 +15,9 @@ const ARQUIVOS = [
     "./banco/supabase.js",
     "./manifest.json",
     "./Imagens/icon.svg",
-    "./Imagens/logo.jpg"
+    "./Imagens/logo.jpg",
+    "./Imagens/icon-192.png",
+    "./Imagens/icon-512.png",
 ];
 
 // Instala o Service Worker e armazena os arquivos.
