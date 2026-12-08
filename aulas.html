@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Aulas - Helpdesk Escolar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="topo-conteudo">
+            <img src="Imagens/logo.jpg" alt="Logo J Lopes" class="logo">
+            <div class="topo-marca">Helpdesk Escolar</div>
+        </div>
+    </header>
+
+    <main class="conteudo-quadro">
+        <section class="quadro-aulas">
+
+            <h1>Gerenciar Aulas</h1>
+
+            <a href="quadro.html" class="botao-voltar" aria-label="Voltar ao quadro">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 14 4 9l5-5" />
+                    <path d="M4 9h10a6 6 0 0 1 0 12h-2" />
+                </svg>
+            </a>
+
+            <main class="conteudo-quadro">
+                <div class="cartao">
+                    <div id="mensagem-aulas"></div>
+
+                    <form id="form-aula" hidden>
+                        <h2 id="titulo-formulario">Cadastrar aula</h2>
+
+                        <label for="turma-aula">Turma</label>
+                        <select id="turma-aula" required>
+                            <option value="">Selecione a turma</option>
+                        </select>
+
+                        <label for="dia-aula">Dia da semana</label>
+                        <select id="dia-aula" required>
+                            <option value="1">Segunda-feira</option>
+                            <option value="2">Terça-feira</option>
+                            <option value="3">Quarta-feira</option>
+                            <option value="4">Quinta-feira</option>
+                            <option value="5">Sexta-feira</option>
+                        </select>
+
+                        <label for="numero-aula">Número da aula</label>
+                        <select id="numero-aula" required>
+                            <option value="1">1ª aula</option>
+                            <option value="2">2ª aula</option>
+                            <option value="3">3ª aula</option>
+                            <option value="4">4ª aula</option>
+                            <option value="5">5ª aula</option>
+                        </select>
+
+                        <label for="materia-aula">Matéria</label>
+                        <input type="text" id="materia-aula" required>
+
+                        <label for="professor-aula">Professor</label>
+                        <input type="text" id="professor-aula" required>
+
+                        <label for="abreviacao-aula">Texto resumido</label>
+                        <input type="text" id="abreviacao-aula" placeholder="Ex.: Port-Ant" required>
+
+                        <label for="inicio-aula">Horário de início</label>
+                        <input type="time" id="inicio-aula">
+
+                        <label for="fim-aula">Horário de término</label>
+                        <input type="time" id="fim-aula">
+
+                        <div class="botoes-aula">
+                            <button type="submit" class="botao-editar">Salvar aula</button>
+                            
+                            <button type="button" id="excluir-aula" class="botao-excluir" hidden>Excluir aula</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Copyright © 2026 by João Pedro</p>
+    </footer>
+
+    <script src="banco/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="banco/supabase.js"></script>
+
+    <script>
+        async function protegerAulas() {
+            const { data: { user }, error } =
+                await supabaseClient.auth.getUser();
+
+            if (error || !user) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            const { data: perfil, error: erroPerfil } =
+                await supabaseClient
+                    .from("perfis")
+                    .select("tipo")
+                    .eq("id", user.id)
+                    .single();
+
+            if (erroPerfil || !perfil || perfil.tipo !== "diretor") {
+                window.location.href = "quadro.html";
+                return;
+            }
+
+            window.acessoAulasAutorizado = true;
+        }
+
+        window.aulasAutenticacao = protegerAulas();
+    </script>
+
+    <script src="JS/aulas.js"></script>
+
+</body>
+
+</html>

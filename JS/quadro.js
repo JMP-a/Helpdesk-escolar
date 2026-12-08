@@ -38,13 +38,34 @@ async function carregarTurmas() {
     turmas.forEach(turma => {
         criarQuadroTurma(turma, aulas);
     });
+
+    if (window.tipoUsuario === "diretor") {
+        const controles = document.getElementById("controles-diretor");
+
+        const botaoEditar = document.createElement("a");
+        botaoEditar.href = "aulas.html";
+        botaoEditar.className = "botao-voltar";
+        botaoEditar.setAttribute("aria-label", "Editar quadro");
+
+        botaoEditar.innerHTML = `
+        <svg viewBox="0 0 24 24" width="24" height="24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/>
+        </svg>
+    `;
+
+        controles.appendChild(botaoEditar);
+    }
 }
 
 function criarQuadroTurma(turma, aulas) {
-    const bloco = document.createElement("section");
+    const bloco = document.createElement("details");
     bloco.className = "bloco-turma";
 
-    const titulo = document.createElement("h2");
+    const titulo = document.createElement("summary");
     titulo.textContent = turma.nome;
 
     const tabela = document.createElement("table");
